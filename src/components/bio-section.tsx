@@ -114,8 +114,8 @@ export function BioSection() {
       <div className="container mx-auto">
         <Card className="shadow-lg border border-border transition-shadow duration-300 hover:shadow-xl">
           <CardHeader>
-            <CardTitle className="text-3xl mb-2">Welcome to HeggieHub</CardTitle>
-            <CardDescription>A little bit about the person behind the hub.</CardDescription>
+            <CardTitle className="text-3xl mb-2">About Craig</CardTitle>
+            <CardDescription>One of several ways to say hello. Tap the arrow for another.</CardDescription>
           </CardHeader>
           <CardContent>
             <p className="text-lg leading-relaxed min-h-[150px] transition-opacity duration-500 ease-in-out"> {/* Increased min-height for potentially longer text */}

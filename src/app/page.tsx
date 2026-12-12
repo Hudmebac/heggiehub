@@ -1,24 +1,26 @@
-
 import { Header } from '@/components/header';
+import { HeroSection } from '@/components/hero-section';
+import { ProjectsExplorer } from '@/components/projects-explorer';
+import { GallerySection } from '@/components/gallery-section';
+import { JukeboxSection } from '@/components/jukebox-section';
 import { BioSection } from '@/components/bio-section';
-import { FeaturesSection } from '@/components/features-section'; // Renamed from AppsSection
-import { PlayAreaSection } from '@/components/play-area-section'; // New import
-import { UsefulToolsSection } from '@/components/useful-tools-section'; // Renamed from ToolsSection
-import { GallerySection } from '@/components/gallery-section'; // Added GallerySection
-import { JukeboxSection } from '@/components/jukebox-section'; // Added JukeboxSection
 import { Footer } from '@/components/footer';
+import { features, playAreaFeatures, usefulTools } from '@/data/projects';
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex min-h-screen flex-col">
       <Header />
       <main className="flex-grow">
-        <BioSection />
-        <FeaturesSection />
-        <PlayAreaSection /> {/* Added new section here */}
-        <UsefulToolsSection />
+        <HeroSection
+          projects={features.length}
+          playArea={playAreaFeatures.length}
+          tools={usefulTools.length}
+        />
+        <ProjectsExplorer />
         <GallerySection />
         <JukeboxSection />
+        <BioSection />
       </main>
       <Footer />
     </div>

@@ -1,8 +1,8 @@
 import type { Project } from '@/types/project';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { ExternalLink, Github, Link as LinkIcon, Info, Package } from 'lucide-react'; // Added Package as default icon
+import { ExternalLink, Github, Info, Package } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -10,79 +10,110 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-  DialogClose
-} from "@/components/ui/dialog"
+} from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
-
 
 interface ProjectCardProps {
   project: Project;
+  label?: string;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
-  const linkButtonText = project.type === 'tool' ? 'Visit Tool' : 'Live Demo';
-  const linkButtonTitle = project.type === 'tool' ? 'Visit Tool Website' : 'View Live Demo';
-  const LinkButtonIcon = project.type === 'tool' ? LinkIcon : ExternalLink;
-  const ProjectIcon = project.icon || Package; // Use assigned icon or default to Package
+export function ProjectCard({ project, label }: ProjectCardProps) {
+  const ProjectIcon = project.icon || Package;
+  const openLabel = project.type === 'tool' ? 'Open tool' : 'Open project';
+  const shownTags = project.tags.slice(0, 4);
+  const extraTags = project.tags.length - shownTags.length;
 
   return (
-    <Card key={project.title} className="group flex flex-col overflow-hidden shadow-md border border-border transition-all duration-300 ease-out hover:shadow-xl hover:border-accent hover:-translate-y-1 bg-card">
-      <CardHeader className="pb-2">
-        <div className="flex items-center space-x-3 mb-2">
-           <ProjectIcon className="h-8 w-8 text-accent flex-shrink-0" /> {/* Use dynamic icon */}
-            <CardTitle className="flex-grow">{project.title}</CardTitle>
+    <Card className="group flex h-full flex-col overflow-hidden border-border/70 bg-card transition duration-300 hover:-translate-y-1 hover:border-secondary/50 hover:shadow-[0_18px_40px_-24px_hsl(var(--secondary)/0.6)]">
+      <div aria-hidden className="h-1.5 w-full bg-gradient-to-r from-secondary/80 via-accent/60 to-transparent" />
+
+      <CardHeader className="gap-2 pb-2">
+        <div className="flex items-start justify-between gap-3">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-background text-secondary">
+            <ProjectIcon className="h-6 w-6" />
+          </span>
+          {label && (
+            <Badge variant="secondary" className="text-[10px] uppercase tracking-wider">
+              {label}
+            </Badge>
+          )}
         </div>
-        <CardDescription>{project.description}</CardDescription>
+        <CardTitle className="text-xl leading-tight">{project.title}</CardTitle>
+        {project.tagline && <p className="text-sm font-medium text-secondary">{project.tagline}</p>}
       </CardHeader>
-      <CardContent className="flex-grow pt-2 pb-4">
-        <div className="flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <Badge key={tag} variant="secondary" className="transition-colors group-hover:bg-accent group-hover:text-accent-foreground">{tag}</Badge>
+
+      <CardContent className="flex flex-1 flex-col gap-4 pb-4 pt-0">
+        <p className="text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+        <ul className="flex flex-wrap gap-1.5">
+          {shownTags.map((tag) => (
+            <li
+              key={tag}
+              className="rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground"
+            >
+              {tag}
+            </li>
           ))}
-        </div>
+          {extraTags > 0 && (
+            <li className="rounded-full border border-dashed border-border px-2 py-0.5 text-[11px] text-muted-foreground">
+              +{extraTags}
+            </li>
+          )}
+        </ul>
       </CardContent>
-      <CardFooter className="flex justify-end items-center gap-2 pt-0">
+
+      <CardFooter className="mt-auto items-center gap-2 pt-0">
         {project.moreInfo && (
           <Dialog>
             <DialogTrigger asChild>
-              <Button variant="outline" size="sm" title="More Info" className="transition-colors hover:bg-accent/10 hover:border-accent hover:text-accent-foreground">
-                <Info className="h-4 w-4" />
-                <span className="sr-only">More Info</span>
+              <Button variant="outline" size="sm" className="flex-1">
+                <Info className="mr-1 h-4 w-4" />
+                More info
               </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-[425px] md:max-w-[600px]">
-              <DialogHeader>
-                <DialogTitle>{project.title} - More Info</DialogTitle>
-                <DialogDescription>Detailed information about {project.title}.</DialogDescription>
+            <DialogContent className="max-h-[80vh] sm:max-w-[600px]">
+              <DialogHeader className="pr-8 text-left">
+                <DialogTitle>{project.title}</DialogTitle>
+                <DialogDescription>
+                  {project.tagline ?? `Detailed information about ${project.title}.`}
+                </DialogDescription>
               </DialogHeader>
               <ScrollArea className="max-h-[60vh] p-1">
-                 <div className="prose dark:prose-invert max-w-none text-sm">
-                    {project.moreInfo.split('\n').map((paragraph, index) => (
-                    <p key={index}>{paragraph}</p>
-                    ))}
+                <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+                  {project.moreInfo.split('\n').map((line, index) => (
+                    <p key={index}>{line}</p>
+                  ))}
                 </div>
-               </ScrollArea>
-               <DialogClose asChild>
-                <Button type="button" variant="secondary" className="mt-4">
-                    Close
+              </ScrollArea>
+              {project.liveUrl && (
+                <Button asChild className="mt-2 w-full bg-secondary text-secondary-foreground hover:bg-secondary/90">
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                    {openLabel}
+                    <ExternalLink className="ml-1 h-4 w-4" />
+                  </a>
                 </Button>
-              </DialogClose>
+              )}
             </DialogContent>
           </Dialog>
         )}
+
         {project.repoUrl && (
-          <Button variant="outline" size="sm" asChild className="transition-colors hover:bg-accent/10 hover:border-accent hover:text-accent-foreground">
-            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" title="View Source Code">
-              Code
-              <Github className="ml-1 h-4 w-4" />
+          <Button variant="outline" size="sm" asChild>
+            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Source code for ${project.title}`}>
+              <Github className="h-4 w-4" />
             </a>
           </Button>
         )}
+
         {project.liveUrl && (
-          <Button variant="default" size="sm" asChild className="bg-accent hover:bg-accent/90 text-accent-foreground dark:bg-accent dark:hover:bg-accent/90 dark:text-accent-foreground transition-colors group">
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" title={linkButtonTitle} className="group">
-              {linkButtonText}
-              <LinkButtonIcon className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
+          <Button
+            asChild
+            size="sm"
+            className="flex-1 bg-secondary text-secondary-foreground hover:bg-secondary/90"
+          >
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+              {openLabel}
+              <ExternalLink className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
           </Button>
         )}

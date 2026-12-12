@@ -1,8 +1,8 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
-import { Toaster } from "@/components/ui/toaster"
+import { Toaster } from '@/components/ui/toaster';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -15,8 +15,31 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'HeggieHub', // Updated title
-  description: "Craig Heggie's Personal Website",
+  title: {
+    default: 'HeggieHub · Apps, games and stories by Craig Heggie',
+    template: '%s · HeggieHub',
+  },
+  description:
+    'Games, calm toolkits, research tools and stories by Craig Heggie. All free, all in the browser and none of them need an account.',
+  applicationName: 'HeggieHub',
+  authors: [{ name: 'Craig Heggie' }],
+  icons: {
+    icon: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+  },
+  openGraph: {
+    title: 'HeggieHub · Apps, games and stories by Craig Heggie',
+    description: 'Small things on the web, finished.',
+    type: 'website',
+    siteName: 'HeggieHub',
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#FAFAFA' },
+    { media: '(prefers-color-scheme: dark)', color: '#121212' },
+  ],
 };
 
 export default function RootLayout({
@@ -27,10 +50,8 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        
-        
         className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
-        suppressHydrationWarning // Add this to mitigate extension-related hydration issues
+        suppressHydrationWarning
       >
         <ThemeProvider
           attribute="class"
@@ -38,13 +59,15 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <a
+            href="#projects"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-secondary focus:px-4 focus:py-2 focus:text-secondary-foreground"
+          >
+            Skip to content
+          </a>
           {children}
           <Toaster />
         </ThemeProvider>
-        
-      <link rel="icon" href="/favicon.ico" sizes="any" />
-      <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
       </body>
     </html>
   );

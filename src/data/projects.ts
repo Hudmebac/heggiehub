@@ -28,6 +28,11 @@ import {
   MapPin,
   Gem,
   Rocket, // Added for Space Game
+  ArrowDownUp,
+  Car,
+  Joystick,
+  Search,
+  Bot,
 } from 'lucide-react'
 
 // Define project data based on the blueprint
@@ -221,6 +226,68 @@ export const allTheProjects: Project[] = [
     icon: Sun,
   },
   
+  // Latest games and tools
+  {
+    title: 'Down, Down, Down',
+    description: 'An endless descent through cloud ledges. Pick a Downward Kid, steer, jump, glide and dash, then see how deep you can fall.',
+    tagline: 'Endless descent. One more go.',
+    moreInfo: `Down, Down, Down (https://downdowndown.netlify.app/)\n\nAn endless descent through cloud ledges. Pick one of the Downward Kids, then steer, jump, glide and dash to keep falling.\n- Landscape only: the page asks you to turn your phone sideways, with a Play anyway and a desktop mode escape hatch.\n- Runs in the browser with no install and no sign-up.\n- Built for short sessions: one run is over quickly, then you try to beat your own depth.`,
+    imageUrl: 'https://placehold.co/600x400.png',
+    imageHint: 'cloud descent game',
+    tags: ['Game', 'Browser', 'Landscape', 'Endless', 'Netlify'],
+    liveUrl: 'https://downdowndown.netlify.app/',
+    type: 'feature',
+    icon: ArrowDownUp,
+  },
+  {
+    title: 'ZoomZac',
+    description: 'A racing adventure for young drivers. Pick a racer, pick a world, then hold the gas and brake for the corners.',
+    tagline: 'Pick a racer. Pick a world. Zoom.',
+    moreInfo: `ZoomZac (https://zoomzac.netlify.app/)\n\nThe Racing Adventure System for young drivers, aged 4 to 10.\n- Eight racers, including Zac the Cheetah, Turbo the Turtle and Dexter the Dino.\n- Five worlds and tracks, from an oval speedway to Paperclip Park.\n- One to nine laps a race, with a lap counter, a position readout and a best-lap time.\n- Big brake and gas buttons for touch screens, plus Up / Space / Down on a keyboard and Esc to pause.\n- Race again, new world or home at the end, with a sound toggle.`,
+    imageUrl: 'https://placehold.co/600x400.png',
+    imageHint: 'kids racing game',
+    tags: ['Game', 'Racing', 'Ages 4-10', 'Browser', 'Netlify'],
+    liveUrl: 'https://zoomzac.netlify.app/',
+    type: 'feature',
+    icon: Car,
+  },
+  {
+    title: 'Zany Arcade Company',
+    description: 'The little game company: three browser games, one calm toolkit and six Emberglow books, all in one place.',
+    tagline: 'Small games. Big sparks.',
+    moreInfo: `Zany Arcade Company (https://zacarcade.netlify.app/)\n\nThe studio site that holds the whole catalogue together.\n- The arcade: Elemental Little Wars (playable on the site), Down, Down, Down and ZoomZac.\n- ZenZac: a calm toolkit for parents and carers of children with ADHD, autism or both.\n- The bookshelf: five Emberglow novels and the Emberglow Universe Guidebook.\n- A studio page with the house rules, plus lore and a field guide for Elemental Little Wars.\n- Everything is free, browser only and needs no install.`,
+    imageUrl: 'https://placehold.co/600x400.png',
+    imageHint: 'arcade games studio',
+    tags: ['Studio', 'Games', 'Books', 'Browser', 'Netlify'],
+    liveUrl: 'https://zacarcade.netlify.app/',
+    type: 'feature',
+    icon: Joystick,
+  },
+  {
+    title: 'Helios Elements',
+    description: 'A 3D browser arena called Forge the Sun. It runs on WebGL, so it needs a browser with graphics turned on.',
+    tagline: 'Forge the sun.',
+    moreInfo: `Helios Elements (https://helioselements.netlify.app/)\n\nA 3D arena built with three.js, running straight in the browser.\n- The scene needs WebGL. If graphics are blocked, the page shows a clear error instead of a blank screen, so try a desktop browser with hardware acceleration on.\n- Built as an experiment in 3D on the web: the sun, the arena and the elements.\n- No install and no account.`,
+    imageUrl: 'https://placehold.co/600x400.png',
+    imageHint: '3d arena sun',
+    tags: ['Game', '3D', 'WebGL', 'Arena', 'Netlify'],
+    liveUrl: 'https://helioselements.netlify.app/',
+    type: 'feature',
+    icon: Sun,
+  },
+  {
+    title: 'Helios REA (Teardown Room)',
+    description: 'An evidence-led teardown room. Point a local tool at a file, folder, repo, website or network you own, and every finding gets an ID, a locator, a confidence and a limit.',
+    tagline: 'Open the box. Show the seam.',
+    moreInfo: `The Teardown Room (https://heliosrea.netlify.app/)\n\nAn evidence-led teardown room and public evidence library for systems you own or have written permission to inspect.\n- 29 probes across 7 target kinds: a file, folder, GitHub repo, website, saved HAR capture, WiFi/LAN view or internet host.\n- Every claim carries a finding ID, a locator, a confidence and a limit. A probe ledger records signal, empty, error, skipped and retry.\n- Local-only: no account and no telemetry. It reads the target, it does not exploit it.\n- Ten narrated field notes, 14 fact files, 9 field guides, a method page and a glossary.\n- One optional £5 donation. No pack, no subscription.`,
+    imageUrl: 'https://placehold.co/600x400.png',
+    imageHint: 'evidence teardown',
+    tags: ['Research', 'Evidence', 'Probes', 'Local-only', 'Netlify'],
+    liveUrl: 'https://heliosrea.netlify.app/',
+    type: 'feature',
+    icon: Search,
+  },
+
   // Useful Tools
   {
     title: 'AppsGeyser',
@@ -283,6 +350,17 @@ export const allTheProjects: Project[] = [
     icon: Database,
   },
    {
+    title: 'Freebuff',
+    description: 'A free AI coding agent that reads the project, edits files, runs commands and checks the result.',
+    moreInfo: `Freebuff (https://freebuff.com/)\n\nA coding agent that works inside the project, not beside it.\n- It reads the code, edits files, runs commands and reports what happened.\n- Free to use, with no subscription, credit card or API key.\n- Runs on desktop, in the browser, in the terminal and on a phone.\n- I use it to build and change the projects on this page.`,
+    imageUrl: 'https://placehold.co/600x400.png',
+    imageHint: 'ai coding agent',
+    tags: ['AI', 'Coding Agent', 'Development', 'Free', 'Terminal'],
+    liveUrl: 'https://freebuff.com/',
+    type: 'tool',
+    icon: Bot,
+  },
+  {
     title: 'Gencraft',
     description: 'AI tool for generating creative content.',
     imageUrl: 'https://placehold.co/600x400.png',
@@ -380,7 +458,7 @@ export const allTheProjects: Project[] = [
 const sortByTitle = (a: Project, b: Project) => a.title.localeCompare(b.title);
 
 // Titles of projects to be moved to the "Play Area"
-const playAreaProjectTitles: string[] = [
+export const playAreaProjectTitles: string[] = [
   "Airfryer Temp (First Try)",
   "Happy Birthday",
   "HeggieHubV1",
